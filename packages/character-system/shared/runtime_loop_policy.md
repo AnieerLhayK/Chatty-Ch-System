@@ -2,6 +2,18 @@
 
 This policy defines how runtime character failures become durable, reviewable, and auditable workspace records.
 
+## Record locations
+
+Resolve `private_storage.active` and `runtime_roots.workspace_private` from the
+Workspace manifest. When private storage is active, `<record-root>` is
+`runtime_roots.workspace_private/records/character-system` and `<ledger-root>`
+is `runtime_roots.workspace_private/ledgers/character-system`. Otherwise both
+locations are `packages/character-system/reports/runtime-loop`, with ledgers
+under its `ledgers/` directory. Generalization notes and their ledger remain in
+the source tree. Historical paths in existing packets remain historical; locate
+migrated packets by ID under the active roots. Do not silently create a missing
+private store.
+
 ## Purpose
 
 The runtime loop turns live character failures on any compatible platform into traceable maintenance evidence:
@@ -35,7 +47,7 @@ The goal is not to automate every decision. The goal is to make every runtime dr
 - edit character source files;
 - edit generator, maintainer, shared protocol, or manifest files;
 - create patch notes, validation notes, or generalization notes;
-- update `packages/character-system/reports/runtime-loop/ledgers/patch_ledger.md`;
+- update `<ledger-root>/patch_ledger.md`;
 - mark a maintainer decision such as `accepted`, `rejected`, or `deferred`;
 - mark patch state such as `applied`, `validated`, or `closed`.
 
@@ -81,10 +93,10 @@ Runtime-loop records must use unique filenames. Do not write durable diagnosis o
 Use the ID, local timestamp, character id, and case/task slug in the filename:
 
 ```text
-packages/character-system/reports/runtime-loop/diagnoses/DIAG-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
-packages/character-system/reports/runtime-loop/handoffs/HANDOFF-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
-packages/character-system/reports/runtime-loop/patches/PATCH-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
-packages/character-system/reports/runtime-loop/validations/VAL-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
+<record-root>/diagnoses/DIAG-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
+<record-root>/handoffs/HANDOFF-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
+<record-root>/patches/PATCH-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
+<record-root>/validations/VAL-YYYYMMDD-001-HHMMSS-<character-id>-<case-or-task>.md
 ```
 
 Slug rules:
@@ -107,7 +119,7 @@ Lookup order:
 
 1. Use the explicit file path if the user or packet provides one.
 2. Use `handoff_id` to locate a handoff, then follow `diagnosis_id` and `diagnosis_record_path`.
-3. Use `diagnosis_id` to search `packages/character-system/reports/runtime-loop/diagnoses/` and `packages/character-system/reports/runtime-loop/ledgers/diagnosis_ledger.md`.
+3. Use `diagnosis_id` to search `<record-root>/diagnoses/` and `<ledger-root>/diagnosis_ledger.md`.
 4. If only a case/task name is provided, search by character id and case/task slug, then ask the user if multiple candidates match.
 5. Verify that the filename ID, packet ID, linked IDs, and ledger status agree before accepting a patch.
 
@@ -137,7 +149,7 @@ A diagnosis packet records what failed before any patch is applied. It should in
 - `related_shared_protocols`
 - `next_owner`
 
-Store diagnosis packets under `packages/character-system/reports/runtime-loop/diagnoses/` using `packages/character-system/shared/templates/diagnosis_packet.template.md`.
+Store diagnosis packets under `<record-root>/diagnoses/` using `packages/character-system/shared/templates/diagnosis_packet.template.md`.
 
 `session_snapshot` should summarize the minimum interaction context needed to
 reassess the diagnosis. `session_storage` should point to the platform session,
@@ -170,7 +182,7 @@ A handoff packet is created when `style-doctor` believes maintainer review is ne
 - `acceptance_criteria`
 - `deferred_questions`
 
-Store handoff packets under `packages/character-system/reports/runtime-loop/handoffs/` using `packages/character-system/shared/templates/handoff_packet.template.md`.
+Store handoff packets under `<record-root>/handoffs/` using `packages/character-system/shared/templates/handoff_packet.template.md`.
 
 The handoff must preserve the same `character_context` block as the linked
 diagnosis so `character-maintainer` can distinguish a style failure from a
@@ -195,8 +207,8 @@ After an accepted patch is applied:
 1. Re-read the changed file and adjacent source files.
 2. Compare the patch against the diagnosis evidence and acceptance criteria.
 3. Run any relevant script or prompt-based validation that is safe for the scope.
-4. Write a validation note under `packages/character-system/reports/runtime-loop/validations/`.
-5. Update `packages/character-system/reports/runtime-loop/ledgers/patch_ledger.md`.
+4. Write a validation note under `<record-root>/validations/`.
+5. Update `<ledger-root>/patch_ledger.md`.
 
 Validation can be qualitative when no automated test exists, but it must state the test prompt, observed improvement, remaining issue, reviewer, and next action.
 

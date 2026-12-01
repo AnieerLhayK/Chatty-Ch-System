@@ -7,8 +7,8 @@ uses [SKILL.md](../SKILL.md) without requiring a Doctor packet.
 
 1. Use the supplied path; otherwise locate handoff_id and follow diagnosis_id
    and diagnosis_record_path. If only diagnosis_id is supplied, search
-   `packages/character-system/reports/runtime-loop/diagnoses/` and
-   `packages/character-system/reports/runtime-loop/ledgers/diagnosis_ledger.md`.
+   `<record-root>/diagnoses/` and `<ledger-root>/diagnosis_ledger.md`, as
+   resolved by the runtime-loop policy.
 2. With only a character/case slug, identify matching records and ask or defer
    if more than one could be the target. Never select latest.md or a record
    merely because it is newest.
@@ -33,8 +33,8 @@ Record accepted, rejected or deferred before source editing. For accepted work,
 apply only the smallest patch satisfying the handoff's acceptance criteria.
 Use `packages/character-system/shared/templates/patch_note.template.md`, then
 `packages/character-system/shared/templates/validation_note.template.md` under
-`packages/character-system/reports/runtime-loop/validations/`. Update
-`packages/character-system/reports/runtime-loop/ledgers/patch_ledger.md` with the
+`<record-root>/validations/`. Update
+`<ledger-root>/patch_ledger.md` with the
 actual decision and observed state. Preserve unique IDs and linked record paths.
 
 Re-read the changed rules together and report actual checks, remaining risks and

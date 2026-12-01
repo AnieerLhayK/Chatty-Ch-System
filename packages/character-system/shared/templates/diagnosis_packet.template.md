@@ -2,7 +2,7 @@
 
 ```yaml
 diagnosis_id: DIAG-YYYYMMDD-001
-record_path: packages/character-system/reports/runtime-loop/diagnoses/DIAG-YYYYMMDD-001-HHMMSS-character-case.md
+record_path: <record-root>/diagnoses/DIAG-YYYYMMDD-001-HHMMSS-character-case.md
 created_at:
 source_character:
 source_skill:

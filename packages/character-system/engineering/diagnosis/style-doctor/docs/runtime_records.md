@@ -25,11 +25,11 @@ saved. A standalone distribution needs no substitute ledger.
    latest.md, diagnosis.md, handoff.md or output.md.
 2. Write the diagnosis using
    `packages/character-system/shared/templates/diagnosis_packet.template.md`
-   under `packages/character-system/reports/runtime-loop/diagnoses/`. A typical
+   under `<record-root>/diagnoses/` as resolved by the runtime-loop policy. A typical
    filename is `DIAG-YYYYMMDD-001-HHMMSS-character-case.md`.
 3. When maintenance is needed, use
    `packages/character-system/shared/templates/handoff_packet.template.md`
-   under `packages/character-system/reports/runtime-loop/handoffs/`, with a
+   under `<record-root>/handoffs/`, with a
    matching `HANDOFF-YYYYMMDD-001-HHMMSS-character-case.md` identity. Follow the
    shared packet fields instead of inventing another record format.
 4. Include actual `record_path` and linked `diagnosis_record_path`, plus the
@@ -39,7 +39,7 @@ saved. A standalone distribution needs no substitute ledger.
    with its reason. Recommended inspection targets are workspace-relative
    character source paths, never platform projections.
 5. Add the formal diagnosis to
-   `packages/character-system/reports/runtime-loop/ledgers/diagnosis_ledger.md`.
+   `<ledger-root>/diagnosis_ledger.md`.
    Re-read packets and cross-links, then link saved files in the chat summary.
 
 Keep maintenance scope advisory; concrete candidate wording is included only

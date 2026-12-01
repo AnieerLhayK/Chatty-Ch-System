@@ -2,7 +2,7 @@
 
 ```yaml
 handoff_id: HANDOFF-YYYYMMDD-001
-record_path: packages/character-system/reports/runtime-loop/handoffs/HANDOFF-YYYYMMDD-001-HHMMSS-character-case.md
+record_path: <record-root>/handoffs/HANDOFF-YYYYMMDD-001-HHMMSS-character-case.md
 diagnosis_id: DIAG-YYYYMMDD-001
 diagnosis_record_path:
 from: style-doctor
