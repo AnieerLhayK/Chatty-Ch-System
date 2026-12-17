@@ -28,15 +28,15 @@ class ExpressionResourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)
             skill = output / "SKILL.md"
-            skill.write_text("# Test\n[rules](../../skills/content/speaking-like-a-man/references/shared-expression.md)\n", encoding="utf-8")
+            skill.write_text("# Test\n[rules](../../skills/internal/content/speaking-like-a-man/references/shared-expression.md)\n", encoding="utf-8")
             template = output / "templates/character_SKILL.template.md"
             template.parent.mkdir()
-            template.write_text("# Template\n[rules](../../skills/content/speaking-like-a-man/references/shared-expression.md)\n", encoding="utf-8")
+            template.write_text("# Template\n[rules](../../skills/internal/content/speaking-like-a-man/references/shared-expression.md)\n", encoding="utf-8")
             bundle_reference(output, content)
             self.assertEqual((output / "references/shared-expression.md").read_bytes(), content)
             self.assertEqual(skill.read_text(encoding="utf-8"), "# Test\n[rules](references/shared-expression.md)\n")
             bundle_reference(output, content)
-            self.assertNotIn("skills/content/", skill.read_text(encoding="utf-8"))
+            self.assertNotIn("skills/internal/content/", skill.read_text(encoding="utf-8"))
             self.assertIn("](../references/shared-expression.md)", template.read_text(encoding="utf-8"))
             generated = output / "new-character"
             generated.mkdir()

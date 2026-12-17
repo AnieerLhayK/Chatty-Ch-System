@@ -158,9 +158,7 @@ Expose the generated folder to a compatible platform:
 characters/<character_id>/
 ```
 
-The platform should use that folder as a character skill. The skill's `SKILL.md` indexes references and task prompts. OpenCode is one supported deployment example; it is not part of the generated skill's role or authority model.
-
-The legacy config field `generate_opencode_skill` is accepted for backward compatibility but does not branch the current build. Existing configs may retain it; new configs do not need it.
+The platform should use that folder as a character skill. The skill's `SKILL.md` indexes references and task prompts. Generated skills are platform-neutral and independent of any single host tool.
 
 ## Update a Character
 

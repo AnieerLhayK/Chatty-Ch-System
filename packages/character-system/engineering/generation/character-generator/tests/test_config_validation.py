@@ -23,7 +23,6 @@ def valid_config():
         "forbidden_tasks": ["impersonation", "private_fact_inference"],
         "quote_policy": "short_only",
         "max_quote_chars": 80,
-        "generate_opencode_skill": True,
         "generate_reports": True,
     }
 
@@ -49,11 +48,6 @@ class ConfigValidationTest(unittest.TestCase):
     def test_discussion_is_valid_target_task(self):
         config = valid_config()
         config["target_tasks"].append("discussion")
-        validate_config(config)
-
-    def test_legacy_generate_opencode_skill_is_optional(self):
-        config = valid_config()
-        del config["generate_opencode_skill"]
         validate_config(config)
 
     def test_corpus_sources_can_replace_legacy_corpus_path(self):

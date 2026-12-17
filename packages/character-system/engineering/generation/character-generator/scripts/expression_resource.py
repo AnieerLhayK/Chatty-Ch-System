@@ -5,10 +5,10 @@ from pathlib import Path
 import re
 import stat
 
-WORKSPACE_REFERENCE = "skills/content/speaking-like-a-man/references/shared-expression.md"
+WORKSPACE_REFERENCE = "skills/internal/content/speaking-like-a-man/references/shared-expression.md"
 LOCAL_REFERENCE = "references/shared-expression.md"
 SOURCE_LINK = re.compile(r"(?<=\]\()(?:\.\./)+" + re.escape(WORKSPACE_REFERENCE) + r"(?=\))")
-CASUAL_REFERENCE = "skills/content/speaking-like-a-man/references/scenarios/casual-chat.md"
+CASUAL_REFERENCE = "skills/internal/content/speaking-like-a-man/references/scenarios/casual-chat.md"
 LOCAL_CASUAL_REFERENCE = "references/shared-casual-chat.md"
 CASUAL_LINK = re.compile(r"(?<=\]\()(?:\.\./)+" + re.escape(CASUAL_REFERENCE) + r"(?=\))")
 

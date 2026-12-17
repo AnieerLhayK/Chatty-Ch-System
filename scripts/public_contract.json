@@ -153,8 +153,8 @@
     "packages/character-system/applications/e-chatter/.gitattributes"
   ],
   "shared_expression": {
-    "source": "skills/content/speaking-like-a-man/references/shared-expression.md",
-    "casual_chat_source": "skills/content/speaking-like-a-man/references/scenarios/casual-chat.md",
+    "source": "skills/internal/content/speaking-like-a-man/references/shared-expression.md",
+    "casual_chat_source": "skills/internal/content/speaking-like-a-man/references/scenarios/casual-chat.md",
     "consumers": [
       "packages/character-system/engineering/generation/character-generator",
       "packages/character-system/engineering/diagnosis/style-doctor",
