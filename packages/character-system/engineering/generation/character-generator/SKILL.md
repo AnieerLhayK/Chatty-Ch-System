@@ -47,6 +47,13 @@ require the established generalization review.
    character id, authorized sources, target tasks and privacy acceptance. Reuse
    supplied answers; ask only for missing required inputs. Before execution,
    confirm an explicit output target and that it is new or generator-owned.
+   When authorized private corpus material is prepared for external-facing
+   generation or sharing, invoke `privacy-ruler` on Codex to produce a separate
+   de-identified copy (default `medium`, forced `high` for public disclosure;
+   note any stylistic/linguistic signal loss at `high`, keep private mappings
+   separate, and stop on `partial`/`blocked`/`failed`). On non-Codex platforms,
+   disclose explicitly that `privacy-ruler` was not run and do not claim
+   equivalent coverage.
 2. Select the existing route. Use the intake or config build described in
    [docs/workflow.md](docs/workflow.md). Optional preferences use the documented
    defaults. Source README planning is opt-in. A mature character change routes
