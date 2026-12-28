@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "source_revision": "8d7ab65e95188638f8aaaaa5e56288e605ebc751",
+  "source_revision": "7eae46cd9666abae4cfff8fa82ed849c607d5805",
   "publisher": "scripts/publishing/sync_chatty_ch_system_repo.py",
   "generator": "packages/character-system/distribution/public-projection/projection.py",
   "shared_expression_sha256": "03023448ce221bdd871bdd1c7c423436b7f013bbac9b44edefd4f88ed1c8a9e5",
