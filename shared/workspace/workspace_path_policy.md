@@ -19,7 +19,7 @@ Use these forms instead:
 `workspace_manifest.yaml` owns:
 
 - workspace metadata
-- platform roots
+- platform root identifiers
 - shared root
 - standalone and external skill catalog roots
 - package registrations and package catalog paths
@@ -29,7 +29,7 @@ Use these forms instead:
 
 Scripts should read the manifest instead of duplicating link arrays or protocol lists.
 
-Manifest portability rules are defined in `shared/workspace/manifest_portability_policy.md`. The manifest may centralize local absolute platform roots, but workspace-internal source paths should remain workspace-relative wherever practical.
+Manifest portability rules are defined in `shared/workspace/manifest_portability_policy.md`. The ignored `workspace.local.yaml` binds deployment paths. Use the resolved manifest for runtime reads and keep workspace-internal source paths relative.
 
 The manifest may also declare local external roots such as
 `output_roots.workspace`. Documentation should reference the manifest field

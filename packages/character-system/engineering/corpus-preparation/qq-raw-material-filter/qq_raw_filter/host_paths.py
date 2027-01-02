@@ -25,6 +25,11 @@ def resolve_ai_root(start: Path | None = None) -> Path | None:
             continue
         try:
             data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+            if data.get("portability", {}).get("path_style", {}).get("projection_links") == "root_relative":
+                local = manifest.with_name("workspace.local.yaml")
+                data = json.loads(local.read_text(encoding="utf-8-sig"))
+                if set(data) == {"machine_file"}:
+                    data = json.loads(Path(data["machine_file"]).read_text(encoding="utf-8-sig"))
         except (ValueError, OSError) as exc:
             raise ConfigValidationError(f"Cannot read host manifest: {manifest}") from exc
         value = data.get("external_roots", {}).get("qq_raw_filter_ai_root")

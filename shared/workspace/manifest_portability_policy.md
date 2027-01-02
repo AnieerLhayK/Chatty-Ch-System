@@ -2,20 +2,27 @@
 
 This policy defines how the workspace should remain recoverable when local directories, drive letters, or platform projection roots change.
 
-## Local Absolute Paths Are Allowed In Manifest
+## Machine deployment
 
-`workspace_manifest.yaml` may contain local absolute paths for:
+The tracked manifest describes root names and relative links. Before the first
+Workspace command, copy `workspace.local.yaml.template` to an external JSON file
+and replace every placeholder with an absolute path. Use UTF-8 JSON for portable
+standalone clients. Point each checkout at that file with an ignored
+`workspace.local.yaml` containing just `{"machine_file": "/absolute/path/to/instance.json"}`.
+A direct JSON object using the template fields is also supported. The file is
+trusted local configuration. Keep it private and back it up separately. Only path
+fields may be supplied. A missing or unresolved deployment stops runtime loading.
+Use `source_of_truth` for the canonical development checkout, including when a
+review worktree shares that deployment. Independent clones need their own files.
 
-- `workspace.source_of_truth`
-- `platform_roots`
-- platform projection link paths
-- shared projection paths
-- external Claude Code session-store roots
-- local external research roots declared under `external_roots`
-- installed runtimes, staging and log roots under `runtime_roots`
-- delivery roots under `output_roots`
-
-These paths describe the current machine deployment. They should remain centralized in the manifest and should not spread back into skill docs or source files.
+Use `scripts.workspace.manifest_loader.load_manifest` for the full runtime view
+or `scripts.workspace.local_config.load_machine_manifest` for early startup.
+Use `apply_local_overrides=False` only for framework inspection or export.
+The loader expands `@platform/`, `@platform-parent/` and `@workspace/` links.
+The projection compiler writes relative links and skill compatibility paths
+are derived from the first exposure. Verify a move with
+`python -m scripts.workspace.projection_compiler --check-parity` and the checks
+below. Changing paths alone does not move files, recreate links or grant access.
 
 ## Prefer Workspace-Relative Internal Paths
 
@@ -89,7 +96,7 @@ powershell -ExecutionPolicy Bypass -File scripts\validation\check_links.ps1
 
 The manifest is the source of truth, but it is not a magic file that never
 changes. If the workspace root, package paths, shared roots, or platform roots
-intentionally move, update the manifest and rerun validation.
+intentionally move, change the owning framework or deployment file and rerun validation.
 
 Reports may contain old paths as snapshots. If reports conflict with the manifest, trust the manifest and regenerate reports.
 
